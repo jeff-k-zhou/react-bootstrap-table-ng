@@ -1,6 +1,4 @@
-/* eslint react/require-default-props: 0 */
 /* eslint no-return-assign: 0 */
-/* eslint react/no-unused-prop-types: 0 */
 /* eslint class-methods-use-this: 0 */
 import React, { forwardRef, useId, useImperativeHandle } from "react";
 import { EQ, FILTER_TYPES, SelectFilterProps } from "../const";

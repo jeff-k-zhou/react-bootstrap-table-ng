@@ -1,5 +1,3 @@
-/* eslint react/prop-types: 0 */
-/* eslint react/require-default-props: 0 */
 /* eslint no-lonely-if: 0 */
 
 import React from "react";

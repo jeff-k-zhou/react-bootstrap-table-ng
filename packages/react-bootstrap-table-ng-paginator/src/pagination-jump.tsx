@@ -1,4 +1,3 @@
-/* eslint react/require-default-props: 0 */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
 interface PaginationJumpProps {

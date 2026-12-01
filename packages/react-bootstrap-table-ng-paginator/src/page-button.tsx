@@ -1,4 +1,3 @@
-/* eslint react/require-default-props: 0 */
 import cs from "classnames";
 import React, { Component } from "react";
 

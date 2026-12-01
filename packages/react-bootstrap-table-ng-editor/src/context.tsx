@@ -1,7 +1,4 @@
-/* eslint react/prop-types: 0 */
-/* eslint react/require-default-props: 0 */
 /* eslint camelcase: 0 */
-/* eslint react/no-unused-prop-types: 0 */
 
 import React from "react";
 import {
