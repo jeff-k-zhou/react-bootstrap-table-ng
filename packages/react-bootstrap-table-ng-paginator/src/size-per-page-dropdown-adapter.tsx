@@ -1,4 +1,3 @@
-/* eslint react/prop-types: 0 */
 import React, { useState, useCallback } from "react";
 import { usePagination } from "./hooks/usePagination";
 import SizePerPageDropDown from "./size-per-page-dropdown";

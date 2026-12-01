@@ -1,4 +1,4 @@
-/* eslint-disable import/no-anonymous-default-export */
+/* eslint-disable import-x/no-anonymous-default-export */
 
 import React, { useState } from "react";
 

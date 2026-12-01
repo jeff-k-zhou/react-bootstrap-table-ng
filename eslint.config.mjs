@@ -1,9 +1,9 @@
-import react from "eslint-plugin-react";
+import eslintReact from "@eslint-react/eslint-plugin";
+import stylistic from "@stylistic/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
 import globals from "globals";
-import babelParser from "@babel/eslint-parser";
-
-import jsxA11y from "eslint-plugin-jsx-a11y";
-import importPlugin from 'eslint-plugin-import';
+import jsxA11yX from "eslint-plugin-jsx-a11y-x";
+import importX from "eslint-plugin-import-x";
 
 export default [
     {
@@ -26,13 +26,14 @@ export default [
             "**/*.js",
             "packages/**/src/**/*.mjs",
         ],
-    }, 
-    jsxA11y.flatConfigs.recommended,
-    importPlugin.flatConfigs.recommended,
+    },
+    jsxA11yX.configs.recommended,
+    importX.flatConfigs.recommended,
     {
         files: ["**/*.ts", "**/*.tsx"],
         plugins: {
-            react,
+            "@eslint-react": eslintReact,
+            "@stylistic": stylistic,
         },
 
         linterOptions: {
@@ -47,7 +48,7 @@ export default [
                 jest: false,
             },
 
-            parser: babelParser,
+            parser: tsParser,
             parserOptions: {
                 ecmaFeatures: {
                     jsx: true,
@@ -65,63 +66,40 @@ export default [
             "function-call-argument-newline": "off",
             "operator-linebreak": "off",
             "implicit-arrow-linebreak": "off",
-            'import/no-dynamic-require': 'warn',
-            'import/no-nodejs-modules': 'off',
+            "import-x/no-dynamic-require": "warn",
+            "import-x/no-nodejs-modules": "off",
             "no-else-return": "off",
             "object-curly-newline": "off",
             "no-multiple-empty-lines": "off",
             "no-trailing-spaces": "off",
             "no-restricted-globals": "off",
-            'no-unused-vars': 'off',
+            "no-unused-vars": "off",
             "lines-between-class-members": "off",
             "no-undef": "off",
             "prefer-destructuring": "off",
-            "react/destructuring-assignment": 0,
-            "react/sort-comp": 0,
-            "react/no-this-in-sfc": 0,
-            "react/default-props-match-prop-types": 0,
-            "react/no-unused-prop-types": 0,
-            "react/no-access-state-in-setstate": 0,
-            "react/button-has-type": 0,
-            "react/function-component-definition": 0,
-            "react/no-unstable-nested-components": 0,
-            "react/no-unused-class-component-methods": 0,
-            "react/static-property-placement": 0,
-            "react/state-in-constructor": 0,
-            "react/jsx-wrap-multilines": 0,
-            "react/jsx-closing-tag-location": 0,
-            "react/jsx-no-bind": 0,
-            "react/jsx-one-expression-per-line": 0,
-            "react/jsx-curly-brace-presence": 0,
-            "react/jsx-props-no-spreading": 0,
-            "react/jsx-no-constructed-context-values": 0,
-            "react/jsx-fragments": 0,
-            "jsx-a11y/anchor-is-valid": 0,
-            "jsx-a11y/click-events-have-key-events": 0,
-            "jsx-a11y/label-has-associated-control": 0,
-            "jsx-a11y/control-has-associated-label": 0,
-            "jsx-a11y/no-noninteractive-element-interactions": 0,
-            "jsx-a11y/no-noninteractive-tabindex": 0,
-            "jsx-a11y/no-static-element-interactions": 0,
-            "react/forbid-prop-types": 0,
-            "react/jsx-filename-extension": 0,
-            "react/jsx-space-before-closing": 0,
+            "jsx-a11y-x/anchor-is-valid": 0,
+            "jsx-a11y-x/click-events-have-key-events": 0,
+            "jsx-a11y-x/label-has-associated-control": 0,
+            "jsx-a11y-x/control-has-associated-label": 0,
+            "jsx-a11y-x/no-noninteractive-element-interactions": 0,
+            "jsx-a11y-x/no-noninteractive-tabindex": 0,
+            "jsx-a11y-x/no-static-element-interactions": 0,
 
-            "react/jsx-tag-spacing": ["error", {
+            "@stylistic/jsx-tag-spacing": ["error", {
                 beforeSelfClosing: "always",
             }],
 
-            "import/no-relative-packages": 0,
-            "import/extensions": 0,
-            "import/named": 0,
-            "import/no-named-as-default": 0,
+            "import-x/no-relative-packages": 0,
+            "import-x/extensions": 0,
+            "import-x/named": 0,
+            "import-x/no-named-as-default": 0,
 
-            "import/no-unresolved": [0, {
+            "import-x/no-unresolved": [0, {
                 ignore: ["^react-bootstrap-table"],
             }],
 
-            "import/prefer-default-export": 0,
-            "import/no-extraneous-dependencies": 0,
+            "import-x/prefer-default-export": 0,
+            "import-x/no-extraneous-dependencies": 0,
             quotes: "off",
             indent: "off",
 
@@ -129,18 +107,12 @@ export default [
                 code: 600,
             }],
 
-            "no-unused-vars": "off",
             "no-param-reassign": "off",
             "no-nested-ternary": "off",
             "no-return-assign": "off",
             "comma-dangle": "off",
             "space-before-function-paren": "off",
             "no-confusing-arrow": "off",
-            "react/jsx-curly-newline": 0,
-            "react/jsx-curly-spacing": 0,
-            "react/prefer-stateless-function": 0,
-            "react/require-default-props": 0,
-            "react/no-array-index-key": 0,
         },
     }
 ];
