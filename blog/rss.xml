@@ -21,7 +21,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_tleR" id="core-featuresenhancements">Core Features/Enhancements<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/31/Introduce-react-bootstrap-table-ng#core-featuresenhancements" class="hash-link" aria-label="Direct link to Core Features/Enhancements" title="Direct link to Core Features/Enhancements" translate="no">​</a></h3>
 <ul>
 <li class="">Support React 18 and React 19</li>
-<li class="">Support Bootstrap 3.x up to 3.4.1, Bootstrap 4.x up to 4.6.2, and Bootstrap 5.x up to 5.3.8</li>
+<li class="">Support Bootstrap 3.x up to 3.4.1, Bootstrap 4.x up to 4.6.2, and Bootstrap 5.x up to 5.3.9</li>
 <li class="">Convert all test cases from Enzyme to React Testing Library (RTL), remove Enzyme related dependencies</li>
 <li class="">Migrate PropTypes to typescript types due to PropTypes deprecation in React 19</li>
 <li class="">Add column resize functionality</li>
@@ -46,13 +46,81 @@
 <table><thead><tr><th rowspan="2">react-bootstrap-table-ng</th><th colspan="3">Compatible react/bootstrap/react-bootstrap versions</th></tr><tr><th>react</th><th>bootstrap</th><th>react-bootstrap</th></tr></thead><tbody><tr><td rowspan="3">5.19.x</td><td rowspan="3">18.x - 19.x</td><td>5.x</td><td>2.x</td></tr><tr><td>4.x</td><td>1.x</td></tr><tr><td>3.x</td><td>0.33.x</td></tr><tr><td rowspan="2">4.19.x</td><td rowspan="2">18.x - 19.x</td><td>4.x</td><td>1.x</td></tr><tr><td>3.x</td><td>0.33.x</td></tr><tr><td rowspan="2">4.18.x</td><td rowspan="2">18.x</td><td>4.x</td><td>1.x</td></tr><tr><td>3.x</td><td>0.33.x</td></tr></tbody></table>]]></content:encoded>
         </item>
         <item>
+            <title><![CDATA[Dependency Update & Quality Hardening Release (2026-12-01)]]></title>
+            <link>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump</link>
+            <guid>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Changed Packages]]></description>
+            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_tleR" id="changed-packages">Changed Packages<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#changed-packages" class="hash-link" aria-label="Direct link to Changed Packages" title="Direct link to Changed Packages" translate="no">​</a></h2>
+<p>All <code>react-bootstrap-table-ng</code> packages version bump to <code>5.19.7</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_tleR" id="overview">Overview<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
+<p>This release focuses on keeping the entire <code>react-bootstrap-table-ng</code> monorepo up to date with the latest ecosystem dependencies, hardening TypeScript type safety, expanding test coverage to near-complete levels, and resolving a collection of accessibility and build-system issues uncovered during that process.</p>
+<h2 class="anchor anchorTargetStickyNavbar_tleR" id="changelog">Changelog<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="dependency-upgrades">Dependency Upgrades<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#dependency-upgrades" class="hash-link" aria-label="Direct link to Dependency Upgrades" title="Direct link to Dependency Upgrades" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Node.js</strong>: minimum engine raised <code>&gt;=18</code> → <code>&gt;=24</code> (<code>.nvmrc</code> updated <code>20</code> → <code>24</code>)</li>
+<li class=""><strong>Yarn</strong>: <code>4.14.1</code> → <code>4.18.1</code></li>
+<li class=""><strong>Lerna</strong>: <code>^9.0.7</code> → <code>^10.1.3</code></li>
+<li class=""><strong>React</strong>: <code>^19.2.6</code> → <code>^19.3.1</code> (and <code>react-dom</code> in lockstep)</li>
+<li class=""><strong>ESLint</strong>: <code>^9.39.5</code> → <code>^10.16.0</code></li>
+<li class=""><strong>Babel</strong>: <code>^7.28.x</code> → <code>^7.29.7</code> (all <code>@babel/*</code> packages)</li>
+<li class=""><strong>Jest</strong>: <code>^30.4.2</code> → <code>30.5.2</code></li>
+<li class=""><strong>Webpack</strong>: <code>^5.106.2</code> → <code>^5.113.0</code></li>
+<li class=""><strong>@testing-library/jest-dom</strong>: <code>^6.9.1</code> → <code>^7.0.1</code></li>
+<li class=""><strong>Bootstrap CSS</strong>: <code>5.3.8</code> → <code>5.3.9</code> (static assets replaced accordingly)</li>
+<li class=""><strong>Sass</strong>: added <code>^1.108.2</code> as a new devDependency</li>
+<li class="">Various <code>@types/*</code> packages moved from <code>dependencies</code> to <code>devDependencies</code> for a cleaner consumer install</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="eslint-10-migration">ESLint 10 Migration<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#eslint-10-migration" class="hash-link" aria-label="Direct link to ESLint 10 Migration" title="Direct link to ESLint 10 Migration" translate="no">​</a></h3>
+<p>Upgraded the linting toolchain from ESLint 9.x (end-of-life) to <strong>ESLint 10.16.0</strong> with zero <code>yarn npm audit</code> advisories:</p>
+<ul>
+<li class=""><strong>Modern Plugin Equivalents</strong>:<!-- -->
+<ul>
+<li class="">Replaced <code>eslint-plugin-import</code> with <code>eslint-plugin-import-x</code> (<code>^4.18.1</code>) + <code>eslint-import-resolver-node</code> (<code>^0.4.0</code>).</li>
+<li class="">Replaced <code>eslint-plugin-jsx-a11y</code> with <code>eslint-plugin-jsx-a11y-x</code> (<code>^0.2.0</code>).</li>
+<li class="">Replaced <code>eslint-plugin-react</code> with <code>@eslint-react/eslint-plugin</code> (<code>^5.30.7</code>) and <code>@stylistic/eslint-plugin</code> (<code>^6.0.1</code>, preserving <code>@stylistic/jsx-tag-spacing</code>).</li>
+</ul>
+</li>
+<li class=""><strong>Parser Switch</strong>: Replaced <code>@babel/eslint-parser</code> with <code>@typescript-eslint/parser</code> (<code>^8.73.0</code>) in <code>eslint.config.mjs</code> to ensure native ESLint 10 compatibility without upgrading Babel to 8.x.</li>
+<li class=""><strong>Inline Directive Cleanup</strong>: Updated <code>jsx-a11y/*</code> and <code>import/*</code> inline comments to <code>jsx-a11y-x/*</code> and <code>import-x/*</code>, and removed obsolete <code>react/*</code> rule suppressions across source and test files.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="increased-test-coverage">Increased Test Coverage<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#increased-test-coverage" class="hash-link" aria-label="Direct link to Increased Test Coverage" title="Direct link to Increased Test Coverage" translate="no">​</a></h3>
+<p>A major push to close coverage gaps across the entire monorepo — 71 test files added or substantially expanded (9 500+ line insertions):</p>
+<ul>
+<li class=""><strong>Core (<code>react-bootstrap-table-ng</code>)</strong>: New and expanded tests for cell-event delegation, column formatting, filters, row expansion, row selection, sorting, and store operations</li>
+<li class=""><strong>Filter (<code>react-bootstrap-table-ng-filter</code>)</strong>: Full unit coverage for all filter types (text, number, date, select, custom)</li>
+<li class=""><strong>Paginator (<code>react-bootstrap-table-ng-paginator</code>)</strong>: Edge-case and extra-coverage tests for all pagination controls</li>
+<li class=""><strong>Overlay (<code>react-bootstrap-table-ng-overlay</code>)</strong>: Loading overlay style and behaviour tests</li>
+<li class=""><strong>Editor (<code>react-bootstrap-table-ng-editor</code>)</strong>: Cell edit lifecycle and validation tests</li>
+<li class=""><strong>Toolkit (<code>react-bootstrap-table-ng-toolkit</code>)</strong>: Search, column toggle, and CSV export tests</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="typescript-type-improvements">TypeScript Type Improvements<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#typescript-type-improvements" class="hash-link" aria-label="Direct link to TypeScript Type Improvements" title="Direct link to TypeScript Type Improvements" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>RowProps</code></strong> (<code>should-updater.ts</code>): <code>clickToEdit</code> and <code>dbclickToEdit</code> now accept <code>boolean | string</code> (previously typed as <code>string</code> only); added an index signature so arbitrary row-level props pass the type checker cleanly.</li>
+<li class=""><strong><code>FilterProps</code></strong> (<code>filters-cell.tsx</code>): The <code>Filter</code> property is now optional, removing a spurious "required prop missing" error when no column filter is configured. The JSX render path was also refactored to use a typed local variable so TypeScript correctly narrows the callable component type.</li>
+<li class=""><strong><code>SelectFilterOptions</code></strong> (<code>filter/src/const.ts</code>): The <code>value</code> field in the array variant now accepts <code>number | string</code> (previously <code>number</code> only), matching real-world usage.</li>
+<li class=""><strong><code>LoadingOverlayStyles</code></strong> (<code>loading-overlay.tsx</code>): Every style property now accepts a plain <code>React.CSSProperties</code> object in addition to the existing function form, eliminating type errors for users who pass static style objects.</li>
+<li class=""><strong><code>PaginationDataProviderProps</code></strong> (<code>paginator/index.tsx</code>): <code>onPageChange</code> is now optional, reflecting that internal state can manage pagination without a consumer-supplied callback.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="build-system-fix">Build System Fix<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#build-system-fix" class="hash-link" aria-label="Direct link to Build System Fix" title="Direct link to Build System Fix" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>tsconfig.json</code></strong>: Added <code>"./packages/**/test"</code> to the <code>exclude</code> array so test files are never compiled into package distributions. This eliminated 110+ spurious TypeScript errors that surfaced when <code>tsc --noEmit</code> traversed test directories.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_tleR" id="accessibility-fixes">Accessibility Fixes<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/12/01/version-bump#accessibility-fixes" class="hash-link" aria-label="Direct link to Accessibility Fixes" title="Direct link to Accessibility Fixes" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Pagination button labels</strong> (<code>Pagination.stories.tsx</code>, <code>Pagination.tsx</code>): Corrected swapped <code>aria-label</code> values on the First / Previous / Next pagination buttons so the accessible name matches the visible control, resolving a <code>label-content-name-mismatch</code> axe violation in the Storybook accessibility audit.</li>
+<li class=""><strong><code>aria-selected</code> on listbox options</strong>: Added the required <code>aria-selected={false}</code> attribute to <code>&lt;li role="option"&gt;</code> elements in the paginator to satisfy the ARIA <code>listbox</code> ownership rules.</li>
+<li class=""><strong>Lint suppressions for positive <code>tabIndex</code> tests</strong>: Test assertions that intentionally render <code>tabIndex &gt; 0</code> are now wrapped with targeted <code>eslint-disable</code>/<code>eslint-enable</code> comments to keep lint clean without weakening the production rule.</li>
+</ul>]]></content:encoded>
+        </item>
+        <item>
             <title><![CDATA[Accessibility Milestone Release (2026-05-18)]]></title>
             <link>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/05/18/version-bump</link>
             <guid>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/05/18/version-bump</guid>
             <pubDate>Mon, 18 May 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Changed Packages]]></description>
             <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_tleR" id="changed-packages">Changed Packages<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/05/18/version-bump#changed-packages" class="hash-link" aria-label="Direct link to Changed Packages" title="Direct link to Changed Packages" translate="no">​</a></h2>
-<p>All <code>react-bootstrap-table-ng</code> packages version bump to <code>5.19.6</code></p>
+<p>All <code>react-bootstrap-table-ng</code> packages version bump to <code>5.19.7</code></p>
 <h2 class="anchor anchorTargetStickyNavbar_tleR" id="overview">Overview<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/05/18/version-bump#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
 <p>This release marks a significant milestone in our commitment to inclusive design. We have implemented comprehensive accessibility improvements across all <code>react-bootstrap-table-ng</code> packages, ensuring full compliance with <strong>WCAG 2.1 (Level AA)</strong> standards.</p>
 <h2 class="anchor anchorTargetStickyNavbar_tleR" id="changelog">Changelog<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2026/05/18/version-bump#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
@@ -533,33 +601,6 @@
 <h3 class="anchor anchorTargetStickyNavbar_tleR" id="enhancements">Enhancements<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2020/02/09/version-bump#enhancements" class="hash-link" aria-label="Direct link to Enhancements" title="Direct link to Enhancements" translate="no">​</a></h3>
 <ul>
 <li class="">Allow to add class on <code>thead</code> and <code>tbody</code>(<a href="https://github.com/react-bootstrap-table/react-bootstrap-table2/commit/7b593a783c2f6eba485b6bb3725d8360b34b7470" target="_blank" rel="noopener noreferrer" class="">7b593a7</a>)</li>
-</ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[New Release (2019-12-07)]]></title>
-            <link>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump</link>
-            <guid>https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump</guid>
-            <pubDate>Sat, 07 Dec 2019 00:00:00 GMT</pubDate>
-            <description><![CDATA[Changed Packages]]></description>
-            <content:encoded><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_tleR" id="changed-packages">Changed Packages<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump#changed-packages" class="hash-link" aria-label="Direct link to Changed Packages" title="Direct link to Changed Packages" translate="no">​</a></h2>
-<p>We got following packages version bump in this release:</p>
-<ul>
-<li class=""><code>react-bootstrap-table-next@3.3.3</code></li>
-<li class=""><code>react-bootstrap-table2-toolkit@2.1.1</code></li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_tleR" id="changelog">Changelog<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump#changelog" class="hash-link" aria-label="Direct link to Changelog" title="Direct link to Changelog" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_tleR" id="bug-fixes">Bug fixes<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump#bug-fixes" class="hash-link" aria-label="Direct link to Bug fixes" title="Direct link to Bug fixes" translate="no">​</a></h3>
-<ul>
-<li class="">Fixed wrong table caption in bootstrap 4(<a href="https://github.com/react-bootstrap-table/react-bootstrap-table2/pull/1195/commits/ee829eb924538250d266761b7c7750238b0fb340" target="_blank" rel="noopener noreferrer" class="">38b0fb3</a>)</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_tleR" id="features">Features<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump#features" class="hash-link" aria-label="Direct link to Features" title="Direct link to Features" translate="no">​</a></h3>
-<ul>
-<li class="">Allow to export table footer to csv file(<a href="https://github.com/react-bootstrap-table/react-bootstrap-table2/pull/1195/commits/47d6eb097aee9d73a948be1ed4a2dc6123d5ec04" target="_blank" rel="noopener noreferrer" class="">47d6eb0</a>)</li>
-<li class="">Allow to manage sorting state(<a href="https://github.com/react-bootstrap-table/react-bootstrap-table2/pull/1195/commits/2068f518f6f1c6158c2124bb2399edf64da355a3" target="_blank" rel="noopener noreferrer" class="">2068f51</a>)</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_tleR" id="enhancements">Enhancements<a href="https://jeff-k-zhou.github.io/react-bootstrap-table-ng/blog/2019/12/07/version-bump#enhancements" class="hash-link" aria-label="Direct link to Enhancements" title="Direct link to Enhancements" translate="no">​</a></h3>
-<ul>
-<li class="">One-time sorting configuration(<a href="https://github.com/react-bootstrap-table/react-bootstrap-table2/pull/1195/commits/a07b2da00a0e4703557c6ee5c7a74ff7df732a64" target="_blank" rel="noopener noreferrer" class="">a07b2da</a>)</li>
 </ul>]]></content:encoded>
         </item>
     </channel>
