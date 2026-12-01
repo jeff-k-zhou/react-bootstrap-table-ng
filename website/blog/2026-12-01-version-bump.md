@@ -1,5 +1,5 @@
 ---
-title: Dependency Update & Quality Hardening Release (2026-11-24)
+title: Dependency Update & Quality Hardening Release (2026-12-01)
 authors: jeff-k-zhou
 ---
 
@@ -15,9 +15,11 @@ This release focuses on keeping the entire `react-bootstrap-table-ng` monorepo u
 
 ### Dependency Upgrades
 
+- **Node.js**: minimum engine raised `>=18` → `>=24` (`.nvmrc` updated `20` → `24`)
 - **Yarn**: `4.14.1` → `4.18.1`
 - **Lerna**: `^9.0.7` → `^10.1.3`
 - **React**: `^19.2.6` → `^19.3.1` (and `react-dom` in lockstep)
+- **ESLint**: `^9.39.5` → `^10.16.0`
 - **Babel**: `^7.28.x` → `^7.29.7` (all `@babel/*` packages)
 - **Jest**: `^30.4.2` → `30.5.2`
 - **Webpack**: `^5.106.2` → `^5.113.0`
@@ -25,6 +27,17 @@ This release focuses on keeping the entire `react-bootstrap-table-ng` monorepo u
 - **Bootstrap CSS**: `5.3.8` → `5.3.9` (static assets replaced accordingly)
 - **Sass**: added `^1.108.2` as a new devDependency
 - Various `@types/*` packages moved from `dependencies` to `devDependencies` for a cleaner consumer install
+
+### ESLint 10 Migration
+
+Upgraded the linting toolchain from ESLint 9.x (end-of-life) to **ESLint 10.16.0** with zero `yarn npm audit` advisories:
+
+- **Modern Plugin Equivalents**:
+  - Replaced `eslint-plugin-import` with `eslint-plugin-import-x` (`^4.18.1`) + `eslint-import-resolver-node` (`^0.4.0`).
+  - Replaced `eslint-plugin-jsx-a11y` with `eslint-plugin-jsx-a11y-x` (`^0.2.0`).
+  - Replaced `eslint-plugin-react` with `@eslint-react/eslint-plugin` (`^5.30.7`) and `@stylistic/eslint-plugin` (`^6.0.1`, preserving `@stylistic/jsx-tag-spacing`).
+- **Parser Switch**: Replaced `@babel/eslint-parser` with `@typescript-eslint/parser` (`^8.73.0`) in `eslint.config.mjs` to ensure native ESLint 10 compatibility without upgrading Babel to 8.x.
+- **Inline Directive Cleanup**: Updated `jsx-a11y/*` and `import/*` inline comments to `jsx-a11y-x/*` and `import-x/*`, and removed obsolete `react/*` rule suppressions across source and test files.
 
 ### Increased Test Coverage
 
@@ -54,4 +67,3 @@ A major push to close coverage gaps across the entire monorepo — 71 test files
 - **Pagination button labels** (`Pagination.stories.tsx`, `Pagination.tsx`): Corrected swapped `aria-label` values on the First / Previous / Next pagination buttons so the accessible name matches the visible control, resolving a `label-content-name-mismatch` axe violation in the Storybook accessibility audit.
 - **`aria-selected` on listbox options**: Added the required `aria-selected={false}` attribute to `<li role="option">` elements in the paginator to satisfy the ARIA `listbox` ownership rules.
 - **Lint suppressions for positive `tabIndex` tests**: Test assertions that intentionally render `tabIndex > 0` are now wrapped with targeted `eslint-disable`/`eslint-enable` comments to keep lint clean without weakening the production rule.
-
